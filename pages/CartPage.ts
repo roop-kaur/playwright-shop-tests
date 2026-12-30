@@ -29,6 +29,12 @@ export class CartPage {
     return this.row(productName).locator('.cart_total');
   }
 
+  async proceedToCheckout() {
+    // For guests this opens a dialog through a click handler that is attached late.
+    await this.page.waitForLoadState('load');
+    await this.page.getByText('Proceed To Checkout').click();
+  }
+
   async remove(productName: string) {
     const deleteButton = this.row(productName).locator('.cart_quantity_delete');
     await deleteButton.waitFor();

@@ -7,6 +7,7 @@ UI and API tests for the practice shop [Automation Exercise](https://automatione
 - Search, category and product page
 - Cart: price, quantity, total and removing a product
 - Login
+- Checkout: order review, payment and order confirmation
 - Products API
 
 ## Run
@@ -30,7 +31,7 @@ Without a test account in `.env`, the login test is skipped.
 ## Structure
 
 - `pages/`: page objects with locators and actions
-- `fixtures/test.ts`: gives each test its page objects and blocks ads
-- `test-data/`: product data used by the tests
+- `fixtures/test.ts`: gives each test its page objects, creates a customer for checkout tests and blocks ads
+- `test-data/`: product, customer and card data used by the tests
 - `tests/`: the tests
 - `.github/workflows/`: runs the tests on every push and pull request to `main`
